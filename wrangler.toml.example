@@ -1,0 +1,51 @@
+# Cloudflare Workers configuration for Scenario Asset MCP Server
+# Copy this file to wrangler.toml and configure your settings
+
+name = "scenario-asset-mcp"
+main = "src/index.js"
+compatibility_date = "2025-03-07"
+compatibility_flags = ["nodejs_compat"]
+
+# Optional: Enable observability for debugging
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+# Environment variables (public configuration)
+[vars]
+ENVIRONMENT = "production"
+SERVER_NAME = "scenario-asset-mcp"
+SERVER_VERSION = "1.0.0"
+LOG_LEVEL = "info"
+
+# Rate limiting
+ENABLE_RATE_LIMITING = "true"
+RATE_LIMIT_MAX_REQUESTS = "100"
+RATE_LIMIT_WINDOW_MS = "60000"
+
+# Security
+ENABLE_SECURITY_HEADERS = "true"
+
+# Performance
+MAX_CONCURRENT_REQUESTS = "20"
+TIMEOUT_DEFAULT = "30000"
+TIMEOUT_API_CALL = "60000"
+TIMEOUT_FILE_UPLOAD = "120000"
+
+# Scenario API configuration
+SCENARIO_BASE_URL = "https://api.cloud.scenario.com/v1"
+
+# Environment variables to be set via `wrangler secret put`:
+# Required secrets (DO NOT put actual values here):
+# SCENARIO_API_KEY - Your Scenario.gg API key (sk_live_...)
+# SCENARIO_API_SECRET - Your Scenario.gg API secret (sk_secret_...)
+# SUPABASE_URL - Your Supabase project URL (https://xyz.supabase.co)
+# SUPABASE_ANON_KEY - Supabase anonymous key for read operations
+# SUPABASE_SERVICE_ROLE_KEY - Supabase service role key for write operations
+
+# Set secrets using:
+# wrangler secret put SCENARIO_API_KEY
+# wrangler secret put SCENARIO_API_SECRET
+# wrangler secret put SUPABASE_URL
+# wrangler secret put SUPABASE_ANON_KEY
+# wrangler secret put SUPABASE_SERVICE_ROLE_KEY
